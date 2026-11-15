@@ -493,6 +493,7 @@ function App() {
   const [frequencyError, setFrequencyError] = useState("");
   const [powerMode, setPowerMode] = useState("relative");
   const [selectedFrequencyChannel, setSelectedFrequencyChannel] = useState("Channel 01");
+  const [selectedSpectrumChannel, setSelectedSpectrumChannel] = useState("Overall");
   const [selectedFile, setSelectedFile] = useState(null);
   const [uploadMessage, setUploadMessage] = useState("");
   const [analysisResult, setAnalysisResult] = useState(null);
@@ -553,7 +554,7 @@ function App() {
           String(Number.parseInt(selectedChannel.replace(/\D/g, ""), 10))
         );
 
-        const response = await fetch("http://127.0.0.1:8001/channel-data", {
+        const response = await fetch("https://neurosense-r72x.onrender.com/channel-data", {
           method: "POST",
           body: formData,
           signal: controller.signal
@@ -605,7 +606,7 @@ function App() {
             formData.append("file", signalFile);
             formData.append("channel_number", String(channelNumber));
 
-            const response = await fetch("http://127.0.0.1:8001/channel-data", {
+            const response = await fetch("https://neurosense-r72x.onrender.com/channel-data", {
               method: "POST",
               body: formData,
               signal: controller.signal
@@ -705,7 +706,7 @@ function App() {
         formData.append("file", signalFile);
 
         const response = await fetch(
-          "http://127.0.0.1:8001/frequency-analysis",
+          "https://neurosense-r72x.onrender.com/frequency-analysis",
           {
             method: "POST",
             body: formData,
@@ -819,7 +820,7 @@ function App() {
       const formData = new FormData();
       formData.append("file", selectedFile);
 
-      const response = await fetch("http://127.0.0.1:8001/analyze", {
+      const response = await fetch("https://neurosense-r72x.onrender.com/analyze", {
         method: "POST",
         body: formData,
       });
@@ -1895,8 +1896,8 @@ function App() {
                 <div className="spectrum-actions">
                   <select
                     className="spectrum-channel-select"
-                    value={selectedFrequencyChannel}
-                    onChange={(event) => setSelectedFrequencyChannel(event.target.value)}
+                    value={selectedSpectrumChannel}
+                    onChange={(event) => setSelectedSpectrumChannel(event.target.value)}
                     aria-label="Spectrum channel"
                   >
                     <option value="Overall">Overall average</option>
@@ -1921,10 +1922,10 @@ function App() {
                 const frequencies = frequencyAnalysis.spectrum?.frequencies_hz || [];
                 const overall = frequencyAnalysis.spectrum?.overall_psd || [];
                 const channelNumber = Number.parseInt(
-                  selectedFrequencyChannel.replace(/\D/g, ""), 10
+                  selectedSpectrumChannel.replace(/\D/g, ""), 10
                 ) || 1;
                 const selectedPsd = frequencyAnalysis.spectrum?.channel_psd?.[channelNumber - 1] || overall;
-                const values = selectedFrequencyChannel === "Overall"
+                const values = selectedSpectrumChannel === "Overall"
                   ? overall : selectedPsd;
                 const valid = frequencies.map((frequency, index) => ({
                   frequency, power: Number(values[index] ?? 0)
@@ -1943,7 +1944,7 @@ function App() {
                   <>
                     <div className="spectrum-chart-wrap">
                       <svg className="spectrum-chart" viewBox={`0 0 ${width} ${height}`} role="img"
-                        aria-label={`Welch power spectral density from 1 to 45 hertz for ${selectedFrequencyChannel}`}>
+                        aria-label={`Welch power spectral density from 1 to 45 hertz for ${selectedSpectrumChannel}`}>
                         {[0, 1, 2, 3, 4].map((tick) => {
                           const y = top + (plotHeight / 4) * tick;
                           return <g key={tick}>
@@ -1967,7 +1968,7 @@ function App() {
                       </svg>
                     </div>
                     <div className="spectrum-footer">
-                      <span>{selectedFrequencyChannel === "Overall" ? "MEAN ACROSS 32 CHANNELS" : `CHANNEL ${String(channelNumber).padStart(2, "0")}`}</span>
+                      <span>{selectedSpectrumChannel === "Overall" ? "MEAN ACROSS 32 CHANNELS" : `CHANNEL ${String(channelNumber).padStart(2, "0")}`}</span>
                       <span>{valid.length} FREQUENCY BINS · 1–45 HZ</span>
                     </div>
                   </>
