@@ -1,0 +1,214 @@
+/* NeuroSense / Inside the human brain — interactive cortical signal theatre */
+.cortical-experience {
+  --cortical-cyan: #77dce1;
+  --cortical-gold: #ddc38d;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid rgba(123, 204, 211, .22);
+  background:
+    linear-gradient(145deg, rgba(13, 31, 42, .94), rgba(5, 15, 23, .97) 62%),
+    #07131c;
+  box-shadow: 0 28px 80px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.035);
+  overflow: hidden;
+}
+.cortical-experience::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 48% 42%, rgba(66, 188, 202, .12), transparent 48%),
+    linear-gradient(90deg, transparent 49.9%, rgba(123,204,211,.035) 50%, transparent 50.1%);
+}
+.cortical-experience__topline,
+.cortical-experience__identity,
+.cortical-experience__toolbar,
+.cortical-mode-tabs,
+.cortical-view-tools,
+.cortical-readout-head,
+.cortical-readout-foot,
+.cortical-network-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cortical-experience__topline {
+  min-height: 28px;
+  gap: 14px;
+  padding: 0 2px 12px;
+  border-bottom: 1px solid rgba(139, 184, 190, .14);
+}
+.cortical-experience__identity { justify-content: flex-start; gap: 12px; min-width: 0; }
+.cortical-experience__figure,
+.cortical-experience__title,
+.cortical-experience__status,
+.cortical-mode-tab,
+.cortical-view-tools button,
+.cortical-coordinate,
+.cortical-readout-head,
+.cortical-readout-foot,
+.cortical-network-legend,
+.cortical-spectrum__band > span {
+  font-family: var(--font-mono, "DM Mono", monospace);
+  font-size: 8px;
+  line-height: 1.4;
+  letter-spacing: .15em;
+}
+.cortical-experience__figure { color: var(--cortical-gold); }
+.cortical-experience__title { color: #b3c7ca; font-weight: 600; }
+.cortical-experience__status { display: inline-flex; align-items: center; gap: 8px; color: #88d6d9; white-space: nowrap; }
+.cortical-experience__status i {
+  width: 6px; height: 6px; border-radius: 50%; background: #83e6e2;
+  box-shadow: 0 0 11px rgba(116,231,225,.85);
+  animation: corticalStatusPulse 2.2s ease-in-out infinite;
+}
+.cortical-experience__toolbar {
+  gap: 14px;
+  padding: 12px 0 10px;
+}
+.cortical-mode-tabs { justify-content: flex-start; gap: 5px; flex-wrap: wrap; }
+.cortical-mode-tab,
+.cortical-view-tools button {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #81969d;
+  cursor: pointer;
+  transition: color .22s ease, background .22s ease, border-color .22s ease, transform .22s ease;
+}
+.cortical-mode-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 31px;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+.cortical-mode-tab small { color: #b39b6c; font-size: 7px; }
+.cortical-mode-tab:hover,
+.cortical-view-tools button:hover { color: #eaf4f2; border-color: rgba(121,217,220,.22); background: rgba(77,174,187,.07); }
+.cortical-mode-tab.is-active { color: #e1eeee; border-color: rgba(113,220,222,.39); background: linear-gradient(110deg, rgba(64,170,183,.14), rgba(64,170,183,.025)); }
+.cortical-mode-tab.is-active small { color: #e1c78f; }
+.cortical-view-tools { justify-content: flex-end; gap: 4px; flex-shrink: 0; }
+.cortical-view-tools button {
+  padding: 7px 8px;
+  font-size: 7px;
+  letter-spacing: .1em;
+  border-radius: 2px;
+}
+.cortical-view-tools button.is-active { color: #a8e5e4; border-color: rgba(108,213,218,.23); background: rgba(79,174,184,.08); }
+.cortical-mode-tab:focus-visible,
+.cortical-view-tools button:focus-visible { outline: 1px solid var(--cortical-gold); outline-offset: 2px; }
+.cortical-experience__viewport {
+  position: relative;
+  height: clamp(310px, 29vw, 420px);
+  min-height: 300px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(118, 195, 202, .12);
+  background:
+    radial-gradient(ellipse at 50% 49%, rgba(47, 151, 169, .16), transparent 53%),
+    linear-gradient(180deg, rgba(4, 14, 21, .20), rgba(4, 13, 20, .65));
+}
+.cortical-experience__viewport::before,
+.cortical-experience__viewport::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+.cortical-experience__viewport::before {
+  inset: 0;
+  opacity: .28;
+  background-image: linear-gradient(rgba(114,190,198,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(114,190,198,.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, #000 12%, transparent 82%);
+}
+.cortical-experience__viewport::after {
+  top: 0; bottom: 0; left: 50%; width: 1px;
+  background: linear-gradient(transparent, rgba(199,180,133,.13), transparent);
+}
+.cortical-canvas-host { position: absolute; inset: 0; z-index: 0; cursor: grab; touch-action: none; }
+.cortical-canvas-host canvas { display: block; width: 100%; height: 100%; outline: none; }
+.cortical-canvas-host canvas.is-dragging { cursor: grabbing; }
+.cortical-viewport-grid { position: absolute; inset: 12px; z-index: 1; border: 1px solid rgba(118,194,201,.055); pointer-events: none; }
+.cortical-coordinate {
+  position: absolute; z-index: 2; color: rgba(169,197,198,.55); font-size: 7px; letter-spacing: .12em;
+  pointer-events: none;
+}
+.cortical-coordinate--tl { top: 16px; left: 17px; color: rgba(222,198,148,.76); }
+.cortical-coordinate--tr { top: 16px; right: 17px; }
+.cortical-coordinate--bl { bottom: 14px; left: 17px; }
+.cortical-coordinate--br { bottom: 14px; right: 17px; color: rgba(222,198,148,.78); }
+.cortical-region-pins { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
+.cortical-region-pin {
+  position: absolute; color: rgba(177,220,220,.46); font: 7px var(--font-mono, monospace); letter-spacing: .12em;
+  padding-left: 9px;
+}
+.cortical-region-pin::before { content: ""; position: absolute; top: 2px; left: 0; width: 4px; height: 4px; border-radius: 50%; background: #75dce1; box-shadow: 0 0 8px rgba(117,220,225,.7); }
+.pin-frontal { top: 27%; left: 14%; }
+.pin-parietal { top: 25%; right: 13%; }
+.pin-temporal { bottom: 30%; left: 13%; }
+.pin-occipital { bottom: 27%; right: 11%; }
+.cortical-experience__readout {
+  margin-top: 11px;
+  padding: 10px 11px 8px;
+  border: 1px solid rgba(133,192,197,.13);
+  background: rgba(5, 17, 25, .72);
+}
+.cortical-readout-head,
+.cortical-readout-foot { color: #718a91; font-size: 7px; letter-spacing: .13em; gap: 10px; }
+.cortical-readout-head span:first-child { color: #c7d9d8; }
+.cortical-readout-head span:last-child { color: rgba(218,190,132,.73); text-align: right; }
+.cortical-readout-chart { height: 58px; margin: 5px 0 3px; display: flex; align-items: center; min-width: 0; }
+.cortical-readout-foot { padding-top: 5px; border-top: 1px solid rgba(138,183,188,.1); font-size: 6px; }
+.cortical-network-legend { width: 100%; justify-content: flex-start; gap: clamp(10px,2vw,25px); flex-wrap: wrap; color: #93aeb2; font-size: 7px; }
+.cortical-network-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend-dot { width: 5px; height: 5px; border-radius: 50%; display: inline-block; }
+.legend-dot--cyan { background: #82e6e5; box-shadow: 0 0 8px rgba(130,230,229,.8); }
+.legend-dot--gold { background: #dec28b; box-shadow: 0 0 8px rgba(222,194,139,.7); }
+.legend-line { display: inline-block; width: 17px; height: 1px; background: #6acbd3; }
+.cortical-signal { display: block; width: 100%; height: 100%; overflow: visible; }
+.cortical-signal__grid { fill: none; stroke: rgba(122,190,197,.13); stroke-width: 1; stroke-dasharray: 2 5; }
+.cortical-signal__line { fill: none; stroke: url(#corticalSignalGradient); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 12 9; filter: drop-shadow(0 0 4px rgba(103,216,221,.45)); animation: corticalTraceFlow 8s linear infinite; }
+.cortical-signal__line--glow { stroke-width: 5; opacity: .14; filter: blur(3px); }
+.cortical-spectrum { width: 100%; height: 100%; display: flex; align-items: end; justify-content: space-around; gap: 12px; padding: 1px 7px 0; }
+.cortical-spectrum__band { height: 100%; flex: 1; display: flex; flex-direction: column; justify-content: end; align-items: center; gap: 5px; min-width: 0; }
+.cortical-spectrum__track { width: 100%; max-width: 42px; height: 41px; display: flex; align-items: end; background: rgba(75,117,125,.12); border: 1px solid rgba(113,177,183,.12); padding: 2px; }
+.cortical-spectrum__track i { display: block; width: 100%; background: linear-gradient(180deg, #82dfe0, #2c8192); box-shadow: 0 0 11px rgba(103,207,211,.17); animation: corticalSpectrumBreathe 3s ease-in-out infinite alternate; }
+.cortical-spectrum__band:nth-child(3) .cortical-spectrum__track i { background: linear-gradient(180deg, #e7d09b, #92774a); }
+.cortical-spectrum__band > span { color: #879fa3; font-size: 6px; letter-spacing: .1em; }
+@keyframes corticalStatusPulse { 0%,100% { opacity: .55; transform: scale(.86); } 50% { opacity: 1; transform: scale(1.18); } }
+@keyframes corticalTraceFlow { to { stroke-dashoffset: -168; } }
+@keyframes corticalSpectrumBreathe { from { opacity: .55; } to { opacity: .96; } }
+
+@media (max-width: 1280px) {
+  .cortical-experience { padding: 14px; }
+  .cortical-experience__toolbar { align-items: flex-start; flex-direction: column; }
+  .cortical-view-tools { width: 100%; justify-content: flex-start; }
+}
+@media (max-width: 760px) {
+  .cortical-experience { padding: 10px; }
+  .cortical-experience__topline { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .cortical-experience__toolbar { gap: 8px; padding: 9px 0; }
+  .cortical-mode-tabs { width: 100%; justify-content: space-between; }
+  .cortical-mode-tab { padding: 0 6px; font-size: 7px; }
+  .cortical-view-tools { gap: 3px; }
+  .cortical-view-tools button { padding: 7px 9px; }
+  .cortical-experience__viewport { height: 330px; min-height: 290px; }
+  .cortical-region-pin { font-size: 6px; opacity: .7; }
+  .cortical-coordinate { font-size: 6px; }
+}
+@media (max-width: 390px) {
+  .cortical-mode-tab { gap: 4px; letter-spacing: .06em; }
+  .cortical-view-tools button { padding: 7px 6px; }
+  .cortical-experience__viewport { height: 270px; }
+  .cortical-region-pin { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cortical-experience *, .cortical-experience *::before, .cortical-experience *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

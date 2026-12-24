@@ -6,3 +6,9 @@ scikit-learn==1.7.2
 matplotlib
 plotly
 joblib
+# FastAPI deployment dependencies
+fastapi
+uvicorn[standard]
+python-multipart
+h5py
+mne
